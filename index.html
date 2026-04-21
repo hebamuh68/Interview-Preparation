@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Prep — Heba Allah Hashim</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141416;
+    --surface2: #1c1c20;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --muted: #7a7870;
+    --accent-swe: #7c6fcd;
+    --accent-ui-dev: #4fa89e;
+    --accent-uiux: #c46b8a;
+    --accent-ml: #d4944a;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    padding: 3rem 2rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  header h1 span { opacity: 0.35; }
+  .header-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ─── NAV TABS ─── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 14px 18px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--text); }
+  .nav-tab.active[data-section="swe"] { border-color: var(--accent-swe); }
+  .nav-tab.active[data-section="ui-dev"] { border-color: var(--accent-ui-dev); }
+  .nav-tab.active[data-section="uiux"] { border-color: var(--accent-uiux); }
+  .nav-tab.active[data-section="ml"] { border-color: var(--accent-ml); }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-swe { background: var(--accent-swe); }
+  .dot-ui-dev { background: var(--accent-ui-dev); }
+  .dot-uiux { background: var(--accent-uiux); }
+  .dot-ml { background: var(--accent-ml); }
+
+  /* ─── MAIN ─── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── CATEGORY TABS ─── */
+  .cat-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .cat-tab {
+    padding: 5px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .cat-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+  .cat-tab.active { color: var(--bg); }
+  .swe .cat-tab.active { background: var(--accent-swe); border-color: var(--accent-swe); }
+  .ui-dev .cat-tab.active { background: var(--accent-ui-dev); border-color: var(--accent-ui-dev); }
+  .uiux .cat-tab.active { background: var(--accent-uiux); border-color: var(--accent-uiux); }
+  .ml .cat-tab.active { background: var(--accent-ml); border-color: var(--accent-ml); }
+
+  /* ─── QUESTION CARDS ─── */
+  .cat-group { display: none; }
+  .cat-group.active { display: block; }
+
+  .q-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .q-card:hover { border-color: var(--border2); background: var(--surface2); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .q-meta { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 22px;
+    padding-top: 2px;
+  }
+  .q-text { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--text); }
+  .q-toggle {
+    font-size: 20px;
+    color: var(--muted);
+    flex-shrink: 0;
+    line-height: 1;
+    font-weight: 300;
+    transition: transform 0.2s;
+  }
+  .q-card.open .q-toggle { transform: rotate(45deg); color: var(--text); }
+
+  .q-answer {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--border);
+    font-size: 13px;
+    color: #a09d97;
+    line-height: 1.75;
+  }
+  .q-answer.open { display: block; }
+  .q-answer strong { color: var(--text); font-weight: 500; }
+  .q-answer code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: rgba(255,255,255,0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: #c8c4bc;
+  }
+  .q-answer pre {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin: 10px 0;
+    overflow-x: auto;
+    line-height: 1.6;
+    color: #b0ac a5;
+  }
+  .q-answer ul { padding-left: 1.2rem; margin: 6px 0; }
+  .q-answer li { margin-bottom: 4px; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .tag-core { background: rgba(124,111,205,0.15); color: #a89de8; }
+  .tag-design { background: rgba(196,107,138,0.15); color: #e09ab5; }
+  .tag-data { background: rgba(212,148,74,0.15); color: #e8b87a; }
+  .tag-behav { background: rgba(79,168,158,0.15); color: #82cfc6; }
+  .tag-code { background: rgba(255,255,255,0.06); color: #888; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .section-header p {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .count-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    color: var(--muted);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 0.5px solid var(--border);
+    max-width: 960px;
+    margin: 2rem auto 0;
+  }
+
+  @media (max-width: 600px) {
+    header, main { padding: 1.25rem; }
+    nav { padding: 0 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-label">Interview Preparation</p>
+  <h1>Heba Allah Hashim <span>/ Questions Bank</span></h1>
+  <p class="header-sub">SWE · UI Developer · UI/UX Design · ML & Data Science</p>
+</header>
+
+<div class="nav-wrap">
+  <nav>
+    <button class="nav-tab active" data-section="swe"><span class="dot dot-swe"></span>SWE</button>
+    <button class="nav-tab" data-section="ui-dev"><span class="dot dot-ui-dev"></span>UI Developer</button>
+    <button class="nav-tab" data-section="uiux"><span class="dot dot-uiux"></span>UI/UX Design</button>
+    <button class="nav-tab" data-section="ml"><span class="dot dot-ml"></span>ML / Data Science</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════ SWE ═══════════════════════════════════════════ -->
+<div class="section swe active" id="section-swe">
+  <div class="section-header">
+    <h2>Software Engineering <span class="count-badge">50 questions</span></h2>
+    <p>AI · Network · API · Data Structures · Database · Design Patterns · Python · Django · FastAPI · Testing · OOP · Version Control · Behavioral · Docker</p>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" data-cat="swe-ai">AI</button>
+    <button class="cat-tab" data-cat="swe-network">Network</button>
+    <button class="cat-tab" data-cat="swe-api">API</button>
+    <button class="cat-tab" data-cat="swe-ds">Data Structures</button>
+    <button class="cat-tab" data-cat="swe-db">Database</button>
+    <button class="cat-tab" data-cat="swe-python">Python</button>
+    <button class="cat-tab" data-cat="swe-django">Django</button>
+    <button class="cat-tab" data-cat="swe-fastapi">FastAPI</button>
+    <button class="cat-tab" data-cat="swe-testing">Testing</button>
+    <button class="cat-tab" data-cat="swe-oop">OOP</button>
+    <button class="cat-tab" data-cat="swe-vcs">Version Control</button>
+    <button class="cat-tab" data-cat="swe-behavioral">Behavioral</button>
+    <button class="cat-tab" data-cat="swe-docker">Docker</button>
+  </div>
+
+  <!-- AI -->
+  <div class="cat-group active" id="cat-swe-ai">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">AI Integration</span><div class="q-text">How would you integrate OpenAI API into a backend?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Key steps:</strong> Install the SDK (<code>pip install openai</code>), store API key in env vars (never hardcode), create a service layer to wrap API calls. Use <code>openai.chat.completions.create()</code> with model, messages, and temperature.<br><br><strong>Production considerations:</strong> retry logic with exponential backoff for rate limits, streaming responses for better UX, token budgeting to control costs, async calls with <code>httpx</code> to avoid blocking, structured outputs via function calling or JSON mode, and logging every request/response with a correlation ID for debugging.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">AI Integration</span><div class="q-text">What are tokens?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Tokens are the units LLMs use to process text — roughly 4 characters or ¾ of a word in English. "ChatGPT is great!" ≈ 6 tokens.<br><br>Why it matters: API costs are per token (input + output), context windows have token limits (e.g. GPT-4 has 128k), and longer prompts leave less room for the model's response. Always estimate token usage before building features — use <code>tiktoken</code> to count tokens programmatically.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-code">Coding Task</span><div class="q-text">Build an endpoint that summarizes text using AI.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>@app.post("/summarize")
+async def summarize(text: str):
+    response = await openai_client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "Summarize concisely."},
+            {"role": "user", "content": text}
+        ],
+        max_tokens=300
+    )
+    return {"summary": response.choices[0].message.content}</pre>
+    <strong>Add in production:</strong> input length validation, rate limiting per user, cost tracking, async with <code>httpx.AsyncClient</code>, and error handling for <code>RateLimitError</code> and <code>APIConnectionError</code>.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">AI Integration</span><div class="q-text">What kind of AI features are you building?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Frame this around your actual experience. Mention: integrating LLM APIs for text processing, building endpoints that call AI providers, structuring prompts for consistent outputs, handling streaming responses, and logging/monitoring AI calls.<br><br>If asked about Roof: the AI-adjacent feature was Elasticsearch for intelligent search — full-text indexing, relevance ranking, and query building alongside PostgreSQL.</div></div>
+  </div>
+
+  <!-- Network -->
+  <div class="cat-group" id="cat-swe-network">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Network</span><div class="q-text">Tell me the whole process of a search, starting from typing a title in the browser till you get the result.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Full journey:</strong><br>1. Browser checks cache (memory → disk → OS)<br>2. DNS resolution: browser → OS resolver → ISP DNS → root nameserver → TLD → authoritative NS → returns IP<br>3. TCP 3-way handshake (SYN → SYN-ACK → ACK)<br>4. TLS handshake for HTTPS (certificate exchange, session keys)<br>5. HTTP request sent (GET /search?q=...)<br>6. Server processes: load balancer → web server → app server → cache check → DB query<br>7. Response travels back, browser parses HTML, fetches sub-resources (CSS/JS/images)<br>8. DOM constructed → CSSOM → Render tree → Layout → Paint → Composite</div></div>
+  </div>
+
+  <!-- API -->
+  <div class="cat-group" id="cat-swe-api">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">API</span><div class="q-text">What is REST?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">REST (Representational State Transfer) is an architectural style for distributed systems. Key constraints: <strong>stateless</strong> (each request contains all info needed), <strong>client-server</strong> separation, <strong>uniform interface</strong> (resource-based URLs, standard HTTP verbs), <strong>cacheable</strong>, <strong>layered system</strong>.<br><br>RESTful APIs use: nouns in URLs (<code>/users/42</code> not <code>/getUser</code>), HTTP verbs correctly (GET read, POST create, PUT/PATCH update, DELETE remove), and meaningful status codes.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">API</span><div class="q-text">Why is REST stateless?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Each HTTP request must contain all information needed to process it — the server stores no session state between requests. Benefits: <strong>scalability</strong> (any server can handle any request, easy horizontal scaling), <strong>reliability</strong> (no shared state to corrupt), <strong>simplicity</strong> (easier to cache and debug).<br><br>Auth is handled via tokens (JWT) sent with each request, not server-side sessions.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">API</span><div class="q-text">Status codes — 200, 404, 500 and others.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>2xx Success:</strong> 200 OK, 201 Created, 204 No Content<br><strong>3xx Redirect:</strong> 301 Moved Permanently, 304 Not Modified<br><strong>4xx Client errors:</strong> 400 Bad Request, 401 Unauthorized (not authenticated), 403 Forbidden (authenticated but not allowed), 404 Not Found, 409 Conflict, 422 Unprocessable Entity (FastAPI validation errors)<br><strong>5xx Server errors:</strong> 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable<br><br>Key distinction: 401 vs 403 — "who are you?" vs "I know who you are, you can't do this."</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">API</span><div class="q-text">API is slow — what do you do?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Diagnose first:</strong> add timing logs, check DB query plans (<code>EXPLAIN ANALYZE</code>), use APM (Sentry, Datadog).<br><br><strong>Common fixes:</strong> N+1 queries → use <code>joinedload</code> or rewrite query; missing indexes → add them; slow external API calls → cache results or make async; serializing too much data → paginate + select only needed fields; sync code blocking event loop → switch to async with <code>httpx.AsyncClient</code>; high traffic → add Redis caching, rate limiting, or a CDN.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">05</span><div><span class="tag tag-core">API</span><div class="q-text">How did you design your API?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Use Roof as your example: resource-based URL structure (<code>/properties</code>, <code>/users</code>, <code>/bookings</code>), consistent response envelope, Pydantic schemas for input/output validation, versioned routes (<code>/v1/</code>), JWT auth on protected routes, RBAC via FastAPI dependencies.<br><br>Design principle: think from the consumer's perspective first — what does the frontend need? Shape the response to reduce frontend processing.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">06</span><div><span class="tag tag-core">API</span><div class="q-text">What is serialization and why do we use it?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Serialization converts complex objects (Python class instances, DB models) into a transferable format (JSON, bytes). Deserialization is the reverse.<br><br>Why: HTTP can only transfer text/bytes, not Python objects. In FastAPI, Pydantic models handle both — they validate incoming JSON (deserialize) and convert response objects to JSON (serialize). This also ensures consistent API contracts and catches type errors at the boundary.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">07</span><div><span class="tag tag-core">API</span><div class="q-text">How did you handle validation?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">In FastAPI: Pydantic models define the schema — types, constraints (<code>min_length</code>, <code>ge=0</code>, <code>regex</code>), optional fields, and defaults. FastAPI automatically validates request bodies, query params, and path params, returning 422 with detailed error messages on failure.<br><br>Additional layers: custom validators with <code>@field_validator</code>, database-level constraints (NOT NULL, UNIQUE, CHECK), and business logic validation in the service layer (not the router).</div></div>
+  </div>
+
+  <!-- Data Structures -->
+  <div class="cat-group" id="cat-swe-ds">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Data Structures</span><div class="q-text">Difference between graph and trees.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">A <strong>tree</strong> is a connected, acyclic graph with a root node and parent-child hierarchy. A <strong>graph</strong> is a general structure of nodes (vertices) and edges — can have cycles, multiple connected components, and directionality.<br><br>Key: every tree is a graph, but not every graph is a tree. Trees are used for hierarchical data (file systems, DOM, binary search trees). Graphs model networks (social graphs, maps, dependency resolution).</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">Data Structures</span><div class="q-text">Difference between Array and Linked List.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Array:</strong> contiguous memory, O(1) random access by index, O(n) insert/delete in middle, fixed size (or dynamic with cost).<br><br><strong>Linked List:</strong> nodes scattered in memory with pointers, O(n) access by index, O(1) insert/delete at known node, no fixed size overhead.<br><br>Use arrays when: frequent reads by index, cache performance matters. Use linked lists when: frequent inserts/deletes at arbitrary positions.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">Data Structures</span><div class="q-text">Difference between Dynamic Programming and Greedy.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Greedy:</strong> makes the locally optimal choice at each step, hoping for a global optimum. Fast, O(n log n) typically. Works when the problem has the greedy choice property (e.g. Huffman coding, Dijkstra's).<br><br><strong>Dynamic Programming:</strong> breaks problem into overlapping subproblems, solves each once and memoizes. Guarantees globally optimal solution. More expensive (time + space) but correct for problems where greedy fails (e.g. 0/1 knapsack, longest common subsequence).</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">Data Structures</span><div class="q-text">You have a list of 1 million records and need to find duplicates efficiently. What approach?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Use a <strong>hash set</strong>: iterate once, for each item check if it's in the set — if yes it's a duplicate, if no add it. O(n) time, O(n) space.<br><br>Alternatives: sort first (O(n log n)) then scan for adjacent duplicates — uses O(1) extra space. For DB records: <code>GROUP BY + HAVING COUNT(*) > 1</code>. For large datasets beyond memory: hash partitioning (split into buckets by hash, find duplicates within buckets).</div></div>
+  </div>
+
+  <!-- Database -->
+  <div class="cat-group" id="cat-swe-db">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Database</span><div class="q-text">What is ACID compliance, and why is it important?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Atomicity:</strong> transaction is all-or-nothing — if one step fails, all roll back.<br><strong>Consistency:</strong> transaction brings DB from one valid state to another, respecting all constraints.<br><strong>Isolation:</strong> concurrent transactions behave as if sequential — no dirty reads or phantom reads.<br><strong>Durability:</strong> committed transactions survive crashes (written to disk/WAL).<br><br>Critical for financial, healthcare, and any data where partial writes are dangerous. PostgreSQL is fully ACID-compliant.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">Database</span><div class="q-text">What are database indexes and how do they improve query performance?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Indexes are data structures (B-tree by default in PostgreSQL) that let the DB find rows without a full table scan. Like a book index — O(log n) lookup instead of O(n).<br><br><strong>When to add:</strong> columns in WHERE, JOIN ON, ORDER BY, GROUP BY clauses. Foreign keys should always be indexed.<br><strong>Trade-offs:</strong> speed up reads, slow down writes (index must be updated on INSERT/UPDATE/DELETE), use extra disk space.<br><strong>PostgreSQL specifics:</strong> partial indexes, GIN indexes for JSONB/full-text, EXPLAIN ANALYZE to verify index usage.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">Database</span><div class="q-text">What is a JOIN?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">JOIN combines rows from two or more tables based on a related column.<br><br><strong>INNER JOIN:</strong> only matching rows from both tables.<br><strong>LEFT JOIN:</strong> all rows from left + matching from right (NULL if no match).<br><strong>RIGHT JOIN:</strong> opposite of LEFT.<br><strong>FULL OUTER JOIN:</strong> all rows from both, NULLs where no match.<br><strong>CROSS JOIN:</strong> cartesian product (every combination).<br><br>Most common issue: joining without an index on the join column causes full table scans.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">Database</span><div class="q-text">How do you design a schema?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Process:</strong> identify entities → define attributes → determine relationships (1:1, 1:N, M:N) → normalize (3NF to eliminate redundancy) → denormalize strategically for performance → add constraints (NOT NULL, UNIQUE, FK) → plan indexes.<br><br><strong>Practical additions:</strong> every table gets <code>id</code> (UUID or serial), <code>created_at</code>, <code>updated_at</code>. Use soft deletes (<code>deleted_at</code>) for audit trail. JSONB for flexible metadata that changes often.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">05</span><div><span class="tag tag-core">Database</span><div class="q-text">If I want to build posts and comments like Twitter, how would you model the database?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>users(id, username, email, created_at)
+posts(id, user_id FK, content, media_urls[], 
+      like_count, repost_count, created_at)
+comments(id, post_id FK, user_id FK, parent_comment_id FK,
+         content, created_at)  -- self-ref for nested replies
+likes(user_id FK, post_id FK, created_at) -- composite PK
+follows(follower_id FK, followee_id FK)</pre>
+Indexes on: <code>posts.user_id</code>, <code>comments.post_id</code>, <code>comments.parent_comment_id</code>, <code>likes(post_id)</code>. For scale: denormalize counts into posts table, use Redis for hot timelines.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">06</span><div><span class="tag tag-core">Database</span><div class="q-text">Multi Threading, Deadlocks, Aggregation.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Multi-threading:</strong> multiple threads share one process memory — great for I/O-bound work. Python's GIL limits true CPU parallelism; use <code>asyncio</code> for I/O-bound, <code>multiprocessing</code> for CPU-bound.<br><br><strong>Deadlock:</strong> two transactions each hold a lock the other needs, both waiting forever. PostgreSQL detects and kills one. Prevent by: always acquiring locks in the same order, keeping transactions short, using <code>SELECT FOR UPDATE SKIP LOCKED</code> for queues.<br><br><strong>Aggregation:</strong> SQL functions that compute over groups — <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code>, <code>MIN</code> with <code>GROUP BY</code>. Use <code>HAVING</code> to filter after aggregation.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">07</span><div><span class="tag tag-code">SQL Challenge</span><div class="q-text">Write a query: category with highest average confidence score, min 50 predictions.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>SELECT category, AVG(confidence_score) AS avg_score
+FROM predictions
+GROUP BY category
+HAVING COUNT(*) >= 50
+ORDER BY avg_score DESC
+LIMIT 1;</pre>
+Key: <code>HAVING</code> filters after aggregation (vs <code>WHERE</code> which filters rows before). <code>HAVING COUNT(*) >= 50</code> ensures only categories with sufficient data are considered.</div></div>
+  </div>
+
+  <!-- Python -->
+  <div class="cat-group" id="cat-swe-python">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Python</span><div class="q-text">What is the difference between list and tuple?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>List:</strong> mutable, <code>[]</code>, can add/remove/change items, slightly more memory.<br><strong>Tuple:</strong> immutable, <code>()</code>, fixed after creation, hashable (can be dict key), slightly faster.<br><br>Use tuples for: fixed data (coordinates, RGB values), function return multiple values, dict keys. Use lists for: collections you'll modify. Performance: tuples are ~10-15% faster to create and iterate.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">Python</span><div class="q-text">What are generators?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Generators are functions that yield values one at a time instead of returning all at once. They're lazy — compute values on demand, holding only the current item in memory.<br><br><pre>def large_range(n):
+    i = 0
+    while i < n:
+        yield i
+        i += 1</pre>
+Use <code>(x*2 for x in range(1000000))</code> instead of <code>[x*2 for x in range(1000000)]</code> when you don't need all values at once. Critical for processing large files, streaming data, or infinite sequences.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">Python</span><div class="q-text">Why is a mutable default argument dangerous?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre># WRONG — the list is shared across all calls!
+def append_to(item, lst=[]):
+    lst.append(item)
+    return lst
+
+append_to(1)  # [1]
+append_to(2)  # [1, 2] ← unexpected!
+
+# CORRECT
+def append_to(item, lst=None):
+    if lst is None:
+        lst = []
+    lst.append(item)
+    return lst</pre>
+Default arguments are evaluated once at function definition time, not each call. Mutable defaults (lists, dicts) persist state between calls.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">Python</span><div class="q-text">Explain what a decorator is and write a simple example.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">A decorator is a function that wraps another function to add behavior without modifying its code.<br><br><pre>import time
+from functools import wraps
+
+def timer(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} took {time.time()-start:.3f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_query():
+    time.sleep(0.5)</pre>
+FastAPI uses decorators heavily: <code>@app.get()</code>, <code>@app.post()</code>. Real use cases: logging, auth, caching, rate limiting, retries.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">05</span><div><span class="tag tag-core">Python</span><div class="q-text">What SOLID stands for?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>S</strong>ingle Responsibility — a class/function does one thing only.<br><strong>O</strong>pen/Closed — open for extension, closed for modification.<br><strong>L</strong>iskov Substitution — subclasses can replace parent class without breaking behavior.<br><strong>I</strong>nterface Segregation — don't force classes to implement interfaces they don't use.<br><strong>D</strong>ependency Inversion — depend on abstractions, not concrete implementations.<br><br>In Python backend: SR = separate routers/services/repos; DI = inject DB sessions via FastAPI <code>Depends()</code>.</div></div>
+  </div>
+
+  <!-- Django -->
+  <div class="cat-group" id="cat-swe-django">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Django</span><div class="q-text">What is Django REST Framework? Why do we use it?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">DRF is a powerful toolkit for building Web APIs on top of Django. Key features: <strong>Serializers</strong> (validate + transform data, like Pydantic for Django), <strong>ViewSets</strong> (class-based views that handle CRUD automatically), <strong>Routers</strong> (auto-generate URL patterns), <strong>Authentication</strong> (Token, Session, JWT via djangorestframework-simplejwt), <strong>Permissions</strong> (IsAuthenticated, IsAdminUser, custom), <strong>Browsable API</strong> (built-in UI for testing).<br><br>Use DRF when: building on an existing Django project, need Django's ORM + admin + ecosystem.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">Django</span><div class="q-text">How to build authentication with Django REST Framework?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Most common: JWT with <code>djangorestframework-simplejwt</code>.<br><br><pre># settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+
+# urls.py
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+urlpatterns = [
+    path('api/token/', TokenObtainPairView.as_view()),
+    path('api/token/refresh/', TokenRefreshView.as_view()),
+]</pre>
+POST to <code>/api/token/</code> with credentials → get access + refresh tokens. Send <code>Authorization: Bearer &lt;token&gt;</code> on protected routes.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">Django</span><div class="q-text">What is Django REST Framework? Why do we use it vs FastAPI?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>DRF (Django):</strong> batteries-included, ORM + admin + auth + migrations built-in, synchronous by default (though async support growing), larger ecosystem, better for traditional web apps with admin panels.<br><br><strong>FastAPI:</strong> async-first, faster performance, automatic OpenAPI docs, Pydantic validation, type hints throughout, better for microservices and AI/ML APIs.<br><br>Your answer: "I use both — Django for projects needing admin panels and ORM power, FastAPI for new APIs where performance and async matter (like Roof)."</div></div>
+  </div>
+
+  <!-- FastAPI -->
+  <div class="cat-group" id="cat-swe-fastapi">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">FastAPI</span><div class="q-text">How does FastAPI work?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">FastAPI is an ASGI framework built on Starlette (async HTTP) and Pydantic (data validation). How it works:<br>1. You define routes with decorators (<code>@app.get</code>, etc.) and type-annotated functions.<br>2. FastAPI reads the type hints to auto-generate request validation, response serialization, and OpenAPI docs.<br>3. Async routes run on the event loop (uvicorn/uvloop); sync routes run in a thread pool to avoid blocking.<br>4. Dependency injection via <code>Depends()</code> handles shared resources (DB sessions, auth, rate limiting) cleanly.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">FastAPI</span><div class="q-text">How do you structure a FastAPI project?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>app/
+├── main.py           # FastAPI app, include routers
+├── core/
+│   ├── config.py     # BaseSettings, env vars
+│   └── security.py   # JWT helpers
+├── routers/
+│   ├── users.py      # APIRouter per domain
+│   └── items.py
+├── schemas/          # Pydantic models (request/response)
+├── models/           # SQLAlchemy ORM models
+├── services/         # Business logic (not in routers)
+├── db/
+│   ├── session.py    # Engine + SessionLocal
+│   └── base.py       # Base model
+└── tests/</pre></div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">FastAPI</span><div class="q-text">What is dependency injection in FastAPI?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">FastAPI's <code>Depends()</code> lets you declare reusable dependencies that are injected into route functions.<br><br><pre>async def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+async def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+    return verify_token(token, db)
+
+@app.get("/me")
+async def read_me(user = Depends(get_current_user)):
+    return user</pre>
+Benefits: testable (swap real DB for test DB), composable (chain dependencies), automatic cleanup with <code>yield</code>.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">FastAPI</span><div class="q-text">How do you structure a FastAPI project for async tasks?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">For simple tasks: FastAPI's <code>BackgroundTasks</code> — fire and forget after response. For heavy/long-running: Celery + Redis broker.<br><br><pre># Background task
+@app.post("/send-email")
+async def send(background_tasks: BackgroundTasks, email: str):
+    background_tasks.add_task(send_email_fn, email)
+    return {"status": "queued"}</pre>
+For ML inference or 3rd-party API calls that take &gt;500ms: always async + background + status endpoint pattern.</div></div>
+  </div>
+
+  <!-- Testing -->
+  <div class="cat-group" id="cat-swe-testing">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Testing</span><div class="q-text">Example of a test you wrote.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Use your Roof project. Describe a test for an auth endpoint or property creation:<br><br><pre>from fastapi.testclient import TestClient
+from app.main import app
+
+client = TestClient(app)
+
+def test_create_property_requires_auth():
+    response = client.post("/v1/properties/", json={...})
+    assert response.status_code == 401
+
+def test_create_property_success(auth_headers):
+    response = client.post(
+        "/v1/properties/",
+        json={"title": "Test", "price": 1000},
+        headers=auth_headers
+    )
+    assert response.status_code == 201
+    assert response.json()["title"] == "Test"</pre></div></div>
+  </div>
+
+  <!-- OOP -->
+  <div class="cat-group" id="cat-swe-oop">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">OOP</span><div class="q-text">Explain OOP principles.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Encapsulation:</strong> bundle data + methods that operate on it into a class; hide internals via private attributes.<br><strong>Inheritance:</strong> a class inherits attributes/methods from a parent class, enabling reuse.<br><strong>Polymorphism:</strong> same interface, different implementations — a <code>speak()</code> method on Dog and Cat returns different things.<br><strong>Abstraction:</strong> hide implementation details, expose only what's needed (abstract classes, interfaces).</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">OOP</span><div class="q-text">Difference between inheritance vs composition.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Inheritance:</strong> "is-a" relationship — Dog is-a Animal. Child inherits parent's methods/attributes. Can lead to tight coupling and fragile hierarchies.<br><br><strong>Composition:</strong> "has-a" relationship — Car has-a Engine. Combine simple objects into complex ones. More flexible, easier to test, preferred by Go/Rust.<br><br>Rule of thumb: "Favor composition over inheritance" (GoF). Use inheritance only when the is-a relationship is truly stable.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">OOP</span><div class="q-text">Main OOP concepts — what to know.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Beyond the 4 pillars: <strong>interfaces/abstract classes</strong> (define contracts), <strong>design patterns</strong> (Factory, Singleton, Observer, Strategy, Repository), <strong>SOLID principles</strong>, <strong>duck typing</strong> in Python (if it has the method, it works — no explicit interface needed), <strong>dataclasses</strong> and <strong>Pydantic</strong> as modern Python OOP patterns.</div></div>
+  </div>
+
+  <!-- Version Control -->
+  <div class="cat-group" id="cat-swe-vcs">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Version Control</span><div class="q-text">What's the point of a Pull Request (PR)?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">A PR is a formal request to merge code changes into a branch, enabling: <strong>code review</strong> (team checks for bugs, style, security), <strong>CI/CD gates</strong> (automated tests must pass), <strong>discussion</strong> (inline comments on specific lines), <strong>documentation</strong> (PR description explains why, not just what), and <strong>audit trail</strong> (who reviewed, when, what changed).<br><br>Good PR practice: small focused changes, clear description, link to issue, tests included, self-review before requesting.</div></div>
+  </div>
+
+  <!-- Behavioral -->
+  <div class="cat-group" id="cat-swe-behavioral">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">Tell me about yourself.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Structure: Present → Past → Future. "I'm a Full-Stack Developer specializing in Python backend — FastAPI, PostgreSQL, RESTful APIs. Most recently at Buguard I built APIs for security workflows and containerized them with Docker. Before that I built Roof — a full property platform with 40+ FastAPI endpoints, JWT auth, RBAC, PostgreSQL with SQLAlchemy, and Elasticsearch. What makes me different is I also build frontends, so I design APIs from both sides of the contract. I'm looking for a role where I can go deeper on backend architecture and work on products that matter at scale."</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">Tell me about a project.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Use Roof. Structure: Problem → Your Role → Technical Decisions → Challenge → Result.<br>"Roof is a property listing platform. I built the entire backend — 40+ endpoints, JWT + RBAC auth system, PostgreSQL schema design with SQLAlchemy, and Elasticsearch for full-text property search. The hardest part was designing the RBAC system — different users (owner, agent, seeker) needed different access levels across every endpoint. I solved it with a composable dependency chain. I also built the frontend, which meant the API contracts were cleaner because I knew exactly how they'd be consumed."</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">Biggest challenge?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Pick something technical with a clear resolution arc. Suggestion: the RBAC design on Roof, or integrating Elasticsearch alongside PostgreSQL (two different query paradigms, keeping them in sync, deciding which source of truth for which queries). Show: you identified the problem clearly, reasoned through options, made a decision, and learned from it.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">How do you debug issues?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Systematic approach: 1) Reproduce the bug reliably (if you can't reproduce it, you can't fix it). 2) Isolate — narrow down to the smallest failing case. 3) Read the full error + stack trace carefully. 4) Check logs + recent changes. 5) Form a hypothesis and test it. 6) Fix and add a test to prevent regression.<br><br>Tools: Python debugger (<code>breakpoint()</code>), logging, FastAPI's debug mode, database query logging, <code>EXPLAIN ANALYZE</code> for slow queries.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">05</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">What does your backend architecture look like?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Describe Roof or Buguard: "Layered architecture — routers handle HTTP, services contain business logic, repositories handle DB access. FastAPI for the API layer, PostgreSQL + SQLAlchemy async for persistence, Elasticsearch for search, Docker for containerization, JWT for auth. Everything is dependency-injected so each layer is testable in isolation."</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">06</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">How do engineers collaborate with product/design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Show you've done it: "I participate in design reviews early — before any code is written — to flag technical constraints before they become expensive to change. I translate designs to API contracts and discuss with product before building. I ask 'why' about requirements, not just 'what', so I can sometimes suggest a simpler technical solution that achieves the same goal."</div></div>
+  </div>
+
+  <!-- Docker -->
+  <div class="cat-group" id="cat-swe-docker">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">Docker</span><div class="q-text">If two Data Engineers are building similar images, how might Docker's caching mechanism benefit CI/CD?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Docker builds images in layers — each instruction (<code>FROM</code>, <code>COPY</code>, <code>RUN</code>) creates a cached layer. If two engineers share a base image and copy <code>requirements.txt</code> before app code, the dependency installation layer is cached and reused — only the changed app code layer rebuilds.<br><br><strong>CI/CD benefit:</strong> builds go from 5 minutes to 30 seconds when only code changed, not dependencies. Requires: copy <code>requirements.txt</code> BEFORE copying source code, use the same base image tag, and push layer cache to a registry (<code>--cache-from</code> in Docker Buildx).</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ UI DEVELOPER ═══════════════════════════════════════════ -->
+<div class="section ui-dev" id="section-ui-dev">
+  <div class="section-header">
+    <h2>UI Developer <span class="count-badge">29 questions</span></h2>
+    <p>HTML · CSS Basics · JavaScript Basics · jQuery · API · Technical & Front-End · Accessibility & Compliance · Behavioral</p>
+  </div>
+  <div class="cat-tabs">
+    <button class="cat-tab active" data-cat="uid-html">HTML</button>
+    <button class="cat-tab" data-cat="uid-css">CSS</button>
+    <button class="cat-tab" data-cat="uid-js">JavaScript</button>
+    <button class="cat-tab" data-cat="uid-jquery">jQuery</button>
+    <button class="cat-tab" data-cat="uid-api">API</button>
+    <button class="cat-tab" data-cat="uid-tech">Technical</button>
+    <button class="cat-tab" data-cat="uid-a11y">Accessibility</button>
+    <button class="cat-tab" data-cat="uid-behavioral">Behavioral</button>
+  </div>
+
+  <!-- HTML -->
+  <div class="cat-group active" id="cat-uid-html">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">HTML</span><div class="q-text">What's the difference between &lt;div&gt; and &lt;span&gt;?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><code>&lt;div&gt;</code> is a <strong>block-level</strong> element — takes full width, starts on a new line, used for layout containers.<br><code>&lt;span&gt;</code> is an <strong>inline</strong> element — only as wide as its content, doesn't break the flow, used for styling parts of text.<br><br>Neither has semantic meaning — use semantic HTML (<code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>) when possible, <code>&lt;div&gt;</code>/<code>&lt;span&gt;</code> for purely presentational grouping.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">HTML</span><div class="q-text">Explain semantic HTML. Give examples.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Semantic HTML uses elements that describe their meaning to both the browser and developer. Benefits: accessibility (screen readers), SEO, readability.<br><br>Examples: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;mark&gt;</code>.<br><br>Anti-pattern: <code>&lt;div class="header"&gt;</code> when you mean <code>&lt;header&gt;</code>.</div></div>
+  </div>
+
+  <!-- CSS -->
+  <div class="cat-group" id="cat-uid-css">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">CSS</span><div class="q-text">What's the CSS Box Model?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Every element is a box with 4 layers (inside out): <strong>content</strong> → <strong>padding</strong> (inside border) → <strong>border</strong> → <strong>margin</strong> (outside, collapses with adjacent margins).<br><br><code>box-sizing: border-box</code> includes padding + border in the element's width/height (what you usually want). <code>content-box</code> (default) adds padding + border on top of width.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-design">CSS</span><div class="q-text">How does flexbox work?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Flexbox is a 1D layout system. Set <code>display: flex</code> on a container. Key properties:<br><strong>Container:</strong> <code>flex-direction</code> (row/column), <code>justify-content</code> (main axis alignment), <code>align-items</code> (cross axis), <code>flex-wrap</code>, <code>gap</code>.<br><strong>Children:</strong> <code>flex: 1</code> (grow to fill), <code>flex-shrink</code>, <code>align-self</code>, <code>order</code>.<br><br>For 2D layouts use CSS Grid. Flexbox = one direction; Grid = rows AND columns.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-design">CSS</span><div class="q-text">Center a &lt;div&gt; vertically and horizontally.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>/* Modern — flexbox */
+.parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modern — grid */
+.parent {
+  display: grid;
+  place-items: center;
+}
+
+/* Absolute positioning */
+.child {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}</pre></div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-design">CSS</span><div class="q-text">Difference between display inline, block, and inline-block.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>block:</strong> full width, new line before and after, respects width/height/margin/padding fully.<br><strong>inline:</strong> only as wide as content, no new line, ignores top/bottom margin, width/height have no effect.<br><strong>inline-block:</strong> flows inline like text, but respects all box model properties (width, height, vertical margin). Great for buttons, badges.</div></div>
+  </div>
+
+  <!-- JavaScript -->
+  <div class="cat-group" id="cat-uid-js">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">JavaScript</span><div class="q-text">Explain let, var, and const.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>var:</strong> function-scoped, hoisted (initialized as <code>undefined</code>), can be re-declared. Avoid in modern JS.<br><strong>let:</strong> block-scoped (<code>{}</code>), hoisted but not initialized (temporal dead zone), can be reassigned.<br><strong>const:</strong> block-scoped, must be initialized, cannot be reassigned (but object/array contents can mutate).<br><br>Rule: default to <code>const</code>, use <code>let</code> when you need to reassign, never use <code>var</code>.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">JavaScript</span><div class="q-text">What's a closure?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">A closure is a function that remembers its outer scope even after the outer function has returned.<br><pre>function makeCounter() {
+  let count = 0;  // this stays alive
+  return () => ++count;
+}
+const counter = makeCounter();
+counter(); // 1
+counter(); // 2</pre>
+Used in: module patterns, function factories, memoization, event handlers that need private state, React hooks.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">JavaScript</span><div class="q-text">Difference between == and ===.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><code>==</code> (loose equality): coerces types before comparing. <code>0 == "0"</code> → true, <code>null == undefined</code> → true. Unpredictable.<br><code>===</code> (strict equality): no coercion — same type AND value. <code>0 === "0"</code> → false.<br><br>Always use <code>===</code>. The only common exception: <code>x == null</code> checks both null and undefined in one expression.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">JavaScript</span><div class="q-text">Explain Hoisting in JavaScript.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Hoisting moves declarations to the top of their scope during compilation (not the assignments).<br><br><code>var</code> declarations are hoisted and initialized as <code>undefined</code> — so you can reference them before the line they're declared (gets undefined, not an error).<br><code>function</code> declarations are fully hoisted — you can call them before their definition.<br><code>let</code>/<code>const</code> are hoisted but not initialized — accessing them before declaration throws a ReferenceError (temporal dead zone).</div></div>
+  </div>
+
+  <!-- jQuery -->
+  <div class="cat-group" id="cat-uid-jquery">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">jQuery</span><div class="q-text">Why jQuery in 2025?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Honest answer: for most new projects, you wouldn't choose jQuery. Modern JS handles DOM manipulation, fetch API replaces AJAX, and frameworks like React/Vue cover complex UIs.<br><br>But jQuery still exists because: legacy codebases (millions of sites), certain CMS platforms (WordPress), quick DOM manipulation without a build step, and browser compatibility in enterprise environments. At Vodafone/Advansys: likely maintaining or integrating with existing jQuery-heavy systems.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-core">jQuery</span><div class="q-text">How do you select an element / toggle a class / attach a click event / make an AJAX call?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>// Select
+$('#myId')  $('.myClass')  $('div')
+
+// Toggle class
+$('#btn').toggleClass('active');
+
+// Click event
+$('#btn').on('click', function() {
+  console.log('clicked');
+});
+
+// AJAX call
+$.ajax({
+  url: '/api/data',
+  method: 'GET',
+  success: (data) => console.log(data),
+  error: (err) => console.error(err)
+});
+// Or shorthand:
+$.get('/api/data').done(data => ...);</pre></div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-core">jQuery</span><div class="q-text">$(document).ready() vs window.onload?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><code>$(document).ready()</code>: fires when the DOM is parsed and ready — HTML structure exists but images/iframes may not be loaded yet. Faster.<br><code>window.onload</code>: fires when everything is fully loaded — DOM + all images + stylesheets + iframes.<br><br>Use <code>ready()</code> for DOM manipulation (don't need images loaded), <code>onload</code> when you need image dimensions or all assets present.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-core">jQuery</span><div class="q-text">What's event delegation?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Instead of attaching handlers to each child element, attach one handler to a parent and use event bubbling to catch events from children — including dynamically added ones.<br><pre>// Handles clicks on any current AND future .item elements
+$(document).on('click', '.item', function() {
+  // $(this) = the .item that was clicked
+});</pre>
+Why: better performance (one listener vs hundreds), works for dynamically added elements, cleaner teardown.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">05</span><div><span class="tag tag-core">jQuery</span><div class="q-text">After the page loads, can you load an external CSS file to the head with jQuery?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Yes — dynamically create a <code>&lt;link&gt;</code> element and append it:<br><pre>$('&lt;link/&gt;', {
+  rel: 'stylesheet',
+  type: 'text/css',
+  href: '/css/extra.css'
+}).appendTo('head');</pre>
+The browser will load and apply the CSS. Note: this causes a brief FOUC (flash of unstyled content) if the CSS changes visible styles. Consider loading critical CSS upfront and using this only for lazy-loaded UI sections.</div></div>
+  </div>
+
+  <!-- API -->
+  <div class="cat-group" id="cat-uid-api">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-core">API</span><div class="q-text">Local Storage vs Session Storage.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>localStorage:</strong> persists until explicitly cleared, ~5-10MB, accessible across tabs/windows of same origin.<br><strong>sessionStorage:</strong> cleared when the browser tab/window closes, ~5MB, isolated per tab.<br><br>Both are synchronous, string-only (use <code>JSON.stringify/parse</code> for objects), and only accessible on the client (not sent with HTTP requests like cookies).<br><br>Never store sensitive data (tokens, passwords) in either — vulnerable to XSS. Use httpOnly cookies for auth tokens.</div></div>
+  </div>
+
+  <!-- Technical -->
+  <div class="cat-group" id="cat-uid-tech">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">Technical</span><div class="q-text">How do you ensure responsive design works across devices?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Mobile-first CSS (start with small screen, add complexity for larger with <code>min-width</code> media queries), fluid layouts with <code>%</code> and <code>fr</code> units, <code>max-width</code> containers, responsive images (<code>srcset</code>, <code>picture</code>), flexible typography with <code>clamp()</code>, and real device testing (not just browser dev tools).<br><br>Key breakpoints: 375px (mobile), 768px (tablet), 1024px (desktop), 1440px (large).</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-design">Technical</span><div class="q-text">How do you translate Figma designs into code?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Process: inspect spacing/colors/typography in Figma's Dev Mode, extract design tokens (colors, fonts, spacing scales) as CSS variables first, build components bottom-up (atoms → molecules → organisms), match exact pixel values for key measurements, use Figma's auto-layout hints to choose flexbox vs grid.<br><br>Also: agree on which browser is "ground truth", clarify hover/focus/error states that may not be in the Figma, flag impossible-to-build specs early.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-design">Technical</span><div class="q-text">How do you handle a design that's 'too complex' to build?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Don't just say "can't do it" — come with options: "I can build this in 2 weeks exactly as designed, or I can build a version that looks 90% the same in 3 days by simplifying X." Break down what's expensive (custom animations, complex SVG, cross-browser edge cases) vs what's quick.<br><br>Negotiate: propose a phased approach — ship a simpler V1, enhance in V2. Always explain the trade-off, not just the constraint.</div></div>
+  </div>
+
+  <!-- Accessibility -->
+  <div class="cat-group" id="cat-uid-a11y">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">Accessibility</span><div class="q-text">How do you meet WCAG standards?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">WCAG 2.1 AA is the common target. Key practices:<br>— Color contrast: 4.5:1 for normal text, 3:1 for large text (use tools: Colour Contrast Analyser)<br>— Keyboard navigation: all interactive elements reachable and operable via keyboard, visible focus indicators<br>— Screen readers: semantic HTML, <code>alt</code> text on images, ARIA labels where semantic HTML isn't enough, <code>aria-live</code> for dynamic content<br>— Forms: <code>&lt;label&gt;</code> for every input, error messages linked via <code>aria-describedby</code><br>— Test with: axe browser extension, NVDA/VoiceOver, keyboard-only navigation</div></div>
+  </div>
+
+  <!-- Behavioral -->
+  <div class="cat-group" id="cat-uid-behavioral">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">Describe a tight-deadline project.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Use a real example. Structure: what was the deadline, what was at stake, how did you prioritize, what did you cut, what was the outcome.<br><br>Key things to show: you can scope down intelligently (not just work faster), communicate proactively about risks, and deliver something working even if not perfect — then iterate.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">Why Vodafone/Advansys?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Be specific — generic answers fail. Research the company before the interview. Themes to mention: scale (Vodafone serves millions of users — UI decisions have real impact), the challenge of balancing legacy systems with modern UX, the opportunity to work on products people use daily.<br><br>Advansys angle: they're the tech partner for Vodafone Egypt — you'd be building UIs that reach a national user base, which is a different challenge than startup scale.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-behav">Behavioral</span><div class="q-text">How do you deal with a group of 12+ people with different opinions on design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Reframe from opinions to criteria: "Instead of 'I like this', let's ask 'Does this meet our user's needs?'" Bring data where possible (user testing, analytics, accessibility requirements). Acknowledge all perspectives, then identify the actual decision-maker. Propose A/B testing when genuinely uncertain.<br><br>Show: you're comfortable facilitating disagreement, not just deferring to whoever speaks loudest.</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ UI/UX ═══════════════════════════════════════════ -->
+<div class="section uiux" id="section-uiux">
+  <div class="section-header">
+    <h2>UI/UX Design <span class="count-badge">20 questions</span></h2>
+    <p>Usability & Accessibility · Tools & Techniques · Behavioural · Advanced · Senior Role</p>
+  </div>
+  <div class="cat-tabs">
+    <button class="cat-tab active" data-cat="ux-usability">Usability</button>
+    <button class="cat-tab" data-cat="ux-tools">Tools & Techniques</button>
+    <button class="cat-tab" data-cat="ux-behavioral">Behavioural</button>
+    <button class="cat-tab" data-cat="ux-advanced">Advanced</button>
+    <button class="cat-tab" data-cat="ux-senior">Senior Role</button>
+  </div>
+
+  <div class="cat-group active" id="cat-ux-usability">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">Usability</span><div class="q-text">What makes a UI/UX design accessible?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Accessible design works for users with visual, motor, cognitive, and auditory disabilities. Key principles: sufficient color contrast (4.5:1 AA), keyboard-navigable interfaces, screen reader support (semantic HTML, ARIA), focus indicators, alt text for images, captions for video, readable typography (min 16px body), touch targets min 44×44px, and not relying on color alone to convey meaning.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-design">Usability</span><div class="q-text">What are some common UI/UX usability principles?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Nielsen's 10 heuristics: visibility of system status, match between system and real world, user control and freedom, consistency and standards, error prevention, recognition over recall, flexibility for novice/expert, aesthetic and minimalist design, help users recover from errors, and help/documentation.<br><br>Also: Fitts's Law (larger/closer targets are faster to click), Hick's Law (more choices = slower decisions), cognitive load reduction.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-design">Usability</span><div class="q-text">What are heuristic principles in UX design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Heuristic evaluation uses established usability principles to identify problems without user testing. Jakob Nielsen's 10 heuristics are the standard (see previous question). Process: evaluators independently assess the UI against each heuristic, rate severity (0-4), compile findings.<br><br>Useful for: early design reviews, catching obvious issues before usability testing, design audits of existing products.</div></div>
+  </div>
+
+  <div class="cat-group" id="cat-ux-tools">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">Tools</span><div class="q-text">What is A/B testing, and how does it help in UI/UX design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">A/B testing shows two versions (A and B) to different user segments simultaneously, measuring which performs better on a defined metric (conversion rate, click-through, time-on-task).<br><br>Process: form a hypothesis → define success metric → split traffic → run until statistical significance → implement winner.<br><br>UX applications: button copy, CTA placement, form length, navigation structure, onboarding flows. Key: test one variable at a time, ensure sufficient sample size.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-design">Tools</span><div class="q-text">What is the importance of microinteractions in UI design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Microinteractions are small, contained moments of feedback — a button press animation, a loading spinner, a form error highlight, a toggle switch. They communicate system status, guide users, prevent errors, and add delight.<br><br>4 parts (Dan Saffer): trigger (what initiates it), rules (what happens), feedback (what the user sees/hears), loops & modes (does it repeat?).<br><br>Done well: invisible but missed when absent. Done badly: distracting and slow.</div></div>
+  </div>
+
+  <div class="cat-group" id="cat-ux-behavioral">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-behav">Behavioural</span><div class="q-text">Can you describe a challenging UI/UX project you worked on?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Structure: problem → constraints → your process → key decision → outcome. Show: you talked to users (or would have), you iterated based on feedback, you made a hard trade-off consciously.<br><br>Good framing: "The challenge wasn't designing it — it was designing it under constraints: X time, Y stakeholders, Z technical limitations. Here's how I navigated that."</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-behav">Behavioural</span><div class="q-text">How do you handle design critiques?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Separate the work from yourself — critique is about the design, not you. Listen fully before responding. Ask clarifying questions to understand the "why" behind feedback. Distinguish between matters of taste (where you can push back with rationale) and genuine usability issues (act on them).<br><br>Show: you actively seek critique, not just accept it when given. "I schedule design reviews before I think I'm done, because I know there are things I'm too close to see."</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-behav">Behavioural</span><div class="q-text">How do you prioritize tasks in a UI/UX project?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Impact vs effort matrix: prioritize high-impact/low-effort wins first. For UX specifically: prioritize flows that block core user tasks over polish. Use data: analytics show where users drop off, which flows are most used.<br><br>Also: align with product goals — not all UX improvements are equally valuable to the business. Ask "if we fix only one thing this sprint, which one moves the needle most?"</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">04</span><div><span class="tag tag-behav">Behavioural</span><div class="q-text">How do you ensure a design is user-centered?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">User research first: interviews, surveys, analytics, heatmaps — understand actual behavior not assumed. Define personas or jobs-to-be-done. Test prototypes with real users (5 users catch 85% of usability issues — Nielsen). Iterate based on findings, not opinion.<br><br>In constrained environments: guerrilla testing (5-minute hallway tests), reviewing support tickets for pain points, talking to customer success, and analytics as a proxy for behavior.</div></div>
+  </div>
+
+  <div class="cat-group" id="cat-ux-advanced">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">Advanced</span><div class="q-text">Difference between Material Design and Human Interface Guidelines (HIG)?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Material Design (Google):</strong> elevation/shadows simulate physical paper layers, bold colors, ripple animations, cross-platform (web, Android, any OS).<br><strong>HIG (Apple):</strong> feels native to iOS/macOS — translucency, system fonts (SF Pro), native controls, strong opinions about navigation patterns (tab bar, navigation controller), respects platform affordances.<br><br>Key: Material feels the same everywhere; HIG feels like it belongs on Apple hardware. Follow HIG for iOS apps, Material for Android, and choose one or build your own system for web.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-design">Advanced</span><div class="q-text">What is the role of cognitive psychology in UX design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">UX design applies cognitive psychology to reduce mental load. Key concepts:<br><strong>Working memory limits</strong> (Miller's Law: 7±2 chunks) → chunk information, progressive disclosure.<br><strong>Mental models</strong> → match UI to what users expect from real-world metaphors (trash can, folder).<br><strong>Gestalt principles</strong> (proximity, similarity, closure) → how users group visual elements.<br><strong>Cognitive load</strong> → minimize unnecessary steps, use recognition not recall, pre-fill where possible.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-design">Advanced</span><div class="q-text">What is information architecture in UI/UX design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">IA is how content is organized, structured, and labeled so users can find what they need. Components: organization systems (hierarchical, sequential, matrix), labeling systems (navigation names, headings), navigation systems (global, local, contextual), and search systems.<br><br>Methods: card sorting (users group content), tree testing (test navigation structure), user flows, sitemaps. Good IA is invisible — bad IA is why users say "I couldn't find it."</div></div>
+  </div>
+
+  <div class="cat-group" id="cat-ux-senior">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-design">Senior</span><div class="q-text">How do you handle conflicting stakeholder feedback in UI/UX projects?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Reframe conflicts from opinions to evidence. Bring user data, analytics, or usability test results. Map feedback to business goals — whose goal does each option serve? Escalate only what genuinely needs a decision at a higher level; resolve everything else with data.<br><br>Practical: run a design sprint or rapid prototype + test to resolve "we don't know" disagreements quickly. Document the decision and rationale so it doesn't resurface.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-design">Senior</span><div class="q-text">What is progressive disclosure in UI/UX design?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Progressive disclosure shows only the information/features needed at each step, revealing complexity gradually as needed. Reduces cognitive overload for new users while allowing experts to go deeper.<br><br>Examples: Gmail's "More options" in compose, iOS settings that show basic options first with "Advanced" below, multi-step forms that reveal next fields only when needed, tooltips for rarely-used features.<br><br>Opposite failure: showing all options at once (overwhelming) or hiding too much (frustrating experts).</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-design">Senior</span><div class="q-text">How would you design a UI/UX system for both novice and expert users?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer">Dual-track design: simple default path for novices + power features for experts, discoverable but not in the way.<br><br>Patterns: progressive disclosure (see above), keyboard shortcuts for experts + tooltips showing them, "simple mode" toggle, contextual help that fades as proficiency grows, defaults that work for 80% of users + customization for the rest.<br><br>Nielsen's Flexibility & Efficiency heuristic: "Accelerators — unseen by novices — allow experts to speed up interaction."</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ ML / DATA SCIENCE ═══════════════════════════════════════════ -->
+<div class="section ml" id="section-ml">
+  <div class="section-header">
+    <h2>ML / Data Science <span class="count-badge">5 questions</span></h2>
+    <p>Pandas · NLP · Pipelines & Leakage</p>
+  </div>
+  <div class="cat-tabs">
+    <button class="cat-tab active" data-cat="ml-pipelines">Pipelines</button>
+    <button class="cat-tab" data-cat="ml-pandas">Pandas</button>
+    <button class="cat-tab" data-cat="ml-nlp">NLP</button>
+  </div>
+
+  <div class="cat-group active" id="cat-ml-pipelines">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-data">Pipeline</span><div class="q-text">In your train.py you use Pipeline. What problem does it solve, and what is data leakage?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>sklearn Pipeline</strong> chains preprocessing steps + model into a single object. Solves: reproducibility (same steps applied consistently), prevents data leakage, simplifies cross-validation, enables <code>pipeline.predict()</code> on raw data.<br><br><strong>Data leakage:</strong> when information from the test set (future data) influences training — causing inflated metrics that don't generalize. Classic mistake: fitting a scaler on the entire dataset before splitting → test statistics contaminate training.<br><br>Pipeline prevents this: fit is only called on training data, transform is applied consistently to test using training statistics.</div></div>
+  </div>
+
+  <div class="cat-group" id="cat-ml-pandas">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-data">Pandas</span><div class="q-text">What is the difference between .loc and .iloc in Pandas?</div></div></div><span class="q-answer"><strong>.loc:</strong> label-based — select by index label or column name. <code>df.loc[2, 'name']</code> selects row with label 2 (which may not be at position 2 if index is non-standard).<br><strong>.iloc:</strong> integer position-based — select by row/column number. <code>df.iloc[2, 0]</code> always means 3rd row, 1st column.<br><br>Common gotcha: if your index is 0,1,2,... they look the same. But after filtering/resetting, indices may not match positions — that's when the distinction matters.</div></div>
+    </div>
+  </div>
+
+  <div class="cat-group" id="cat-ml-nlp">
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">01</span><div><span class="tag tag-data">NLP</span><div class="q-text">You loaded the AG News dataset. How would you find the top 3 most common words, excluding stopwords?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><pre>import pandas as pd
+from collections import Counter
+from nltk.corpus import stopwords
+import nltk
+
+nltk.download('stopwords')
+stop_words = set(stopwords.words('english'))
+
+all_words = ' '.join(df['text']).lower().split()
+filtered = [w for w in all_words 
+            if w.isalpha() and w not in stop_words]
+top_3 = Counter(filtered).most_common(3)</pre>
+For scale (1M+ rows): use <code>CountVectorizer</code> from sklearn or process in chunks. Also consider punctuation stripping and lemmatization for cleaner results.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">02</span><div><span class="tag tag-data">NLP</span><div class="q-text">What does TF-IDF stand for and what is the intuition?</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>TF-IDF = Term Frequency × Inverse Document Frequency.</strong><br><br><strong>TF:</strong> how often a word appears in a document (normalized by doc length).<br><strong>IDF:</strong> log(total docs / docs containing word) — penalizes words that appear everywhere (like "the").<br><br>Intuition: a word is important to a document if it appears often in that document BUT rarely across all documents. "Neural" appearing 10 times in one article is meaningful; "the" appearing 10 times is not.<br><br>Used for: document similarity, keyword extraction, search ranking, feature engineering for text classification.</div></div>
+    <div class="q-card" onclick="toggle(this)"><div class="q-header"><div class="q-meta"><span class="q-num">03</span><div><span class="tag tag-data">NLP</span><div class="q-text">Key difference between Naive Bayes and Logistic Regression for text classification.</div></div></div><span class="q-toggle">+</span></div><div class="q-answer"><strong>Naive Bayes:</strong> generative model — learns P(features | class) and uses Bayes' theorem. "Naive" = assumes feature independence (words are independent, which is false but works surprisingly well). Faster to train, works well with small data, handles high-dimensional sparse features well.<br><br><strong>Logistic Regression:</strong> discriminative model — directly learns P(class | features). Better accuracy when training data is sufficient, can handle correlated features, more interpretable coefficients.<br><br>Practice: NB is a great baseline; LR usually beats it with more data. Both are fast vs deep learning.</div></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Built for Heba Allah Hashim · Interview Prep 2026
+</footer>
+
+<script>
+// Section nav
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('section-' + tab.dataset.section).classList.add('active');
+  });
+});
+
+// Category tabs — scoped per section
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const section = tab.closest('.section');
+    section.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    section.querySelectorAll('.cat-group').forEach(g => g.classList.remove('active'));
+    tab.classList.add('active');
+    const target = document.getElementById('cat-' + tab.dataset.cat);
+    if (target) target.classList.add('active');
+  });
+});
+
+// Q&A toggle
+function toggle(card) {
+  const ans = card.querySelector('.q-answer');
+  const tog = card.querySelector('.q-toggle');
+  const isOpen = ans.classList.contains('open');
+  // Close all in same group
+  const group = card.closest('.cat-group');
+  group.querySelectorAll('.q-answer.open').forEach(a => a.classList.remove('open'));
+  group.querySelectorAll('.q-card.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    ans.classList.add('open');
+    card.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
